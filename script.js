@@ -8,12 +8,10 @@ const appearOptions = {
 
 const appearOnScroll = new IntersectionObserver(function(entries, observer) {
     entries.forEach(entry => {
-        if (!entry.isIntersecting) {
-            return;
-        } else {
-            entry.target.classList.add('appear');
-            observer.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add('appear');
+        observer.unobserve(entry.target);
     });
 }, appearOptions);
 
@@ -42,7 +40,7 @@ if (contactForm) {
         btn.disabled = true;
 
         try {
-            const res = await fetch("https://portfolio-0ioa.onrender.com", {
+            const res = await fetch("https://portfolio-0ioa.onrender.com/contact", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -62,12 +60,12 @@ if (contactForm) {
             contactForm.reset();
 
         } catch (err) {
-            // Error State
+            console.error(err); // 🔥 helpful debug
+
             btn.innerHTML = 'Error ❌';
             formStatus.innerHTML = '<span style="color: red;">Failed to send message</span>';
         }
 
-        // Reset Button after 3 sec
         setTimeout(() => {
             btn.innerHTML = originalText;
             btn.disabled = false;
