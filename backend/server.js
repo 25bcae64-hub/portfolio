@@ -10,9 +10,11 @@ app.use(cors());
 app.use(express.json());
 
 // MongoDB Connection
+console.log("MONGO URI:", process.env.MONGO_URI); // 🔥 DEBUG
+
 mongoose.connect(process.env.MONGO_URI)
-.then(() => console.log("MongoDB Connected"))
-.catch(err => console.log(err));
+.then(() => console.log("MongoDB Connected ✅"))
+.catch(err => console.log("Mongo Error ❌", err));
 
 // Schema
 const ContactSchema = new mongoose.Schema({
